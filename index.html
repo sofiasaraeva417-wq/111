@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>София Сараева - Портфолио</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        
+        section {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            color: #6a11cb;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-card h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .project-card p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #6a11cb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2575fc;
+        }
+        
+        form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .submit-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #2575fc;
+        }
+        
+        .reset-btn {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .reset-btn:hover {
+            background: #e9ecef;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: #6a11cb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #2575fc;
+        }
+        
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .projects {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile">
+                <img src="1.webp" alt="София Сараева" class="profile-img">
+                <h1>София Сараева</h1>
+                <h2>Начинающий веб-разработчик</h2>
+                <p>Недавно начала изучать HTML и уже создаю свои первые сайты</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section>
+            <h3>Мое образование</h3>
+            <table>
+                <tr>
+                    <th>Год</th>
+                    <th>Учебное заведение</th>
+                    <th>Специальность</th>
+                </tr>
+                <tr>
+                    <td>2015-2018</td>
+                    <td>ГБПОУ НМТ</td>
+                    <td>Повар, кондитер</td>
+                </tr>
+                <tr>
+                    <td>2024</td>
+                    <td>АНО ВО МГЭУ</td>
+                    <td>Экономика</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section>
+            <h3>Мои увлечения</h3>
+            <ul>
+                <li>Реконструкция волос</li>
+                <li>Банковское дело</li>
+                <li>Программирование</li>
+                <li>Автомобили</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h3>Чему хочу научиться</h3>
+            <ol>
+                <li>Веб-разработке</li>
+                <li>Изучить язык Python</li>
+                <li>Изучить язык С++</li>
+                <li>Изучить язык JavaScript</li>
+            </ol>
+        </section>
+        
+        <section>
+            <h3>Мои проекты</h3>
+            <div class="projects">
+                <div class="project-card">
+                    <h4>Сайт-визитка</h4>
+                    <p>Мой первый сайт, созданный на курсах</p>
+                    <a href="https://sofiasaraeva417-wq.github.io/index.html/" class="btn">Посмотреть проект</a>
+                </div>
+                <div class="project-card">
+                    <h4>Сайт пиццерии</h4>
+                    <p>Учебный проект с формой заказа</p>
+                    <a href="https://sofiasaraeva417-wq.github.io/index.html/" class="btn">Посмотреть проект</a>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h3>Форма обратной связи</h3>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="user_name">Ваше имя:</label>
+                    <input type="text" name="name" id="user_name" placeholder="Введите Ваше имя">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user_surname">Ваша фамилия:</label>
+                    <input type="text" name="surname" id="user_surname" placeholder="Введите Вашу фамилию">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user_email">Ваша почта:</label>
+                    <input type="email" name="email" id="user_email" placeholder="Введите Вашу почту">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user_city">Выберите город проживания:</label>
+                    <select name="city" id="user_city">
+                        <option value="">-- Выберите город --</option>
+                        <option value="msk">Москва</option>
+                        <option value="spb">Санкт-Петербург</option>
+                        <option value="tsk">Томск</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user_message">Сообщение:</label>
+                    <textarea name="message" id="user_message" rows="4" placeholder="Введите ваше сообщение..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" name="subscribe" id="subscribe" value="yes">
+                            <label for="subscribe">Хочу получать новости о новых проектах</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Срочность:</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="urgency" id="not_urgent" value="not_urgent">
+                            <label for="not_urgent">Не срочно</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="urgency" id="urgently" value="urgently">
+                            <label for="urgently">Срочно</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                    <button type="reset" class="reset-btn">Очистить форму</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Мой личный сайт-портфолио. Все права защищены</p>
+                <p>Сайт размещен на <a href="https://github.com/">бесплатном хостинге</a></p>
+                <p>София Сараева</p>
+                <div class="footer-links">
+                    <a href="#">Главная</a>
+                    <a href="#">Проекты</a>
+                    <a href="#">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
